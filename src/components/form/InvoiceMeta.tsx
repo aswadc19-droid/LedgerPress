@@ -61,7 +61,7 @@ export function InvoiceMeta() {
             }
             aria-label="Generate new invoice number"
             title="Generate invoice number"
-            className="h-[38px] w-[38px] rounded-xl border border-zinc-200 dark:border-white/12 flex items-center justify-center text-zinc-600 hover:text-zinc-950 dark:text-[#f4f3ee]/60 dark:hover:text-[#f4f3ee] transition-colors cursor-pointer shrink-0"
+            className="h-[42px] w-[42px] rounded-xl border border-[var(--lx-border)] bg-[var(--lx-elevated)] flex items-center justify-center text-[var(--lx-muted)] hover:text-[var(--lx-text)] hover:border-[var(--lx-metal)] transition-colors cursor-pointer shrink-0"
           >
             <RefreshCw className="w-3.5 h-3.5" />
           </button>

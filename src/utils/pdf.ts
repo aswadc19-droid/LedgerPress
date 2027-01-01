@@ -2,7 +2,23 @@ import { jsPDF } from 'jspdf';
 import type { Invoice, InvoiceTotals } from '../types/invoice';
 import { formatCurrency } from './currency';
 
-export function exportInvoicePdf(invoice: Invoice, totals: InvoiceTotals): void {
+export function getInvoicePdfFilename(invoice: Invoice): string {
+  const cleanBusiness = invoice.business.name
+    .trim()
+    .replace(/[<>:"/\\|?*\x00-\x1F]+/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+
+  const fallbackNum = (invoice.invoiceNumber || 'invoice')
+    .trim()
+    .replace(/[^a-zA-Z0-9-_]+/g, '-');
+
+  const base = cleanBusiness || fallbackNum || 'invoice';
+  return `${base}.pdf`;
+}
+
+export function exportInvoicePdf(invoice: Invoice, totals: InvoiceTotals): string {
   const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
@@ -27,6 +43,12 @@ export function exportInvoicePdf(invoice: Invoice, totals: InvoiceTotals): void 
     invoice.business.logoUrl && invoice.business.logoUrl.startsWith('data:image/')
   );
   const studioHeaderHeight = hasLogo ? 118 : 92;
+
+  // Full-page warm ivory paper tint for Monograph template
+  if (isMonograph) {
+    doc.setFillColor(250, 247, 242);
+    doc.rect(0, 0, pageWidth, pageHeight, 'F');
+  }
 
   // Top hairline bar or full Studio dark header
   if (isStudio) {
@@ -61,14 +83,21 @@ export function exportInvoicePdf(invoice: Invoice, totals: InvoiceTotals): void 
   doc.text(invoice.business.name || 'Your Business', marginX, y);
 
   // Right: INVOICE title & number
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(22);
+  if (isEditorial || isMonograph || isStudio) {
+    doc.setFont('times', 'italic');
+    doc.setFontSize(26);
+  } else {
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(22);
+  }
   doc.setTextColor(
     isStudio ? 244 : accent[0],
     isStudio ? 243 : accent[1],
     isStudio ? 238 : accent[2]
   );
-  doc.text('INVOICE', rightEdge, 48, { align: 'right' });
+  doc.text(isEditorial || isMonograph || isStudio ? 'Invoice' : 'INVOICE', rightEdge, 48, {
+    align: 'right',
+  });
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
@@ -158,10 +187,20 @@ export function exportInvoicePdf(invoice: Invoice, totals: InvoiceTotals): void 
 
   y = Math.max(clientY, billStartY + 78) + 22;
 
-  // Table Header
+  // Table Header styled to match the selected template
   const drawTableHeader = (headerY: number) => {
-    doc.setFillColor(244, 243, 238);
-    doc.rect(marginX, headerY - 14, contentWidth, 24, 'F');
+    if (invoice.templateStyle === 'ledger') {
+      doc.setFillColor(241, 245, 249);
+      doc.rect(marginX, headerY - 14, contentWidth, 24, 'F');
+    } else if (isMonograph) {
+      doc.setDrawColor(214, 204, 184);
+      doc.setLineWidth(0.8);
+      doc.line(marginX, headerY + 9, rightEdge, headerY + 9);
+    } else {
+      doc.setDrawColor(228, 228, 231);
+      doc.setLineWidth(0.75);
+      doc.line(marginX, headerY + 9, rightEdge, headerY + 9);
+    }
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8.5);
     doc.setTextColor(63, 63, 70);
@@ -182,6 +221,10 @@ export function exportInvoicePdf(invoice: Invoice, totals: InvoiceTotals): void 
 
     if (y + rowHeight > pageHeight - 130) {
       doc.addPage();
+      if (isMonograph) {
+        doc.setFillColor(250, 247, 242);
+        doc.rect(0, 0, pageWidth, pageHeight, 'F');
+      }
       y = 56;
       drawTableHeader(y);
       y += 28;
@@ -278,6 +321,7 @@ export function exportInvoicePdf(invoice: Invoice, totals: InvoiceTotals): void 
     align: 'right',
   });
 
-  const safeNum = (invoice.invoiceNumber || 'draft').replace(/[^a-zA-Z0-9-_]/g, '_');
-  doc.save(`${safeNum}.pdf`);
+  const filename = getInvoicePdfFilename(invoice);
+  doc.save(filename);
+  return filename;
 }

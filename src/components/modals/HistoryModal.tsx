@@ -33,30 +33,28 @@ export function HistoryModal({
 
   return (
     <div
-      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Saved invoice history"
     >
       <div
-        className="w-full max-w-2xl rounded-2xl border border-zinc-200 dark:border-white/15 bg-white dark:bg-[#0c0c0e] p-6 md:p-8 max-h-[85vh] flex flex-col shadow-2xl"
+        className="w-full max-w-2xl rounded-2xl border border-[var(--lx-border)] bg-[var(--lx-surface)] p-6 md:p-8 max-h-[85vh] flex flex-col shadow-[var(--lx-shadow-card)]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 pb-5 border-b border-zinc-200 dark:border-white/10">
+        <div className="flex items-start justify-between gap-4 pb-5 border-b border-[var(--lx-border)]/70">
           <div>
-            <p className="text-xs text-zinc-500 dark:text-[#f4f3ee]/50 mb-1">
-              Local Storage Archive
-            </p>
-            <h2 className="text-xl font-semibold tracking-[-0.02em] text-zinc-950 dark:text-[#f4f3ee]">
-              Saved Invoices
+            <p className="text-xs text-[var(--lx-muted)] mb-1">Local Browser Archive</p>
+            <h2 className="text-3xl font-serif-accent font-normal text-[var(--lx-text)]">
+              Saved <span className="italic text-[var(--lx-metal)]">invoices</span>
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close history modal"
-            className="w-9 h-9 rounded-full border border-zinc-200 dark:border-white/15 flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:text-[#f4f3ee]/65 dark:hover:text-[#f4f3ee] cursor-pointer shrink-0"
+            className="w-9 h-9 rounded-full border border-[var(--lx-border)] bg-[var(--lx-elevated)] flex items-center justify-center text-[var(--lx-muted)] hover:text-[var(--lx-text)] hover:border-[var(--lx-metal)] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -65,12 +63,12 @@ export function HistoryModal({
         <div className="flex-1 overflow-y-auto py-4">
           {history.length === 0 ? (
             <div className="py-12 text-center space-y-4">
-              <FileText className="w-8 h-8 text-zinc-300 dark:text-[#f4f3ee]/25 mx-auto" />
+              <FileText className="w-8 h-8 text-[var(--lx-metal)]/55 mx-auto" />
               <div>
-                <p className="text-sm font-medium text-zinc-800 dark:text-[#f4f3ee]/85">
+                <p className="text-sm font-medium text-[var(--lx-text)]">
                   No saved invoices yet
                 </p>
-                <p className="text-xs text-zinc-500 dark:text-[#f4f3ee]/50 mt-1">
+                <p className="text-xs text-[var(--lx-muted)] mt-1">
                   Save the current draft to revisit, duplicate, or compare it later.
                 </p>
               </div>
@@ -79,7 +77,7 @@ export function HistoryModal({
               </Button>
             </div>
           ) : (
-            <div className="divide-y divide-zinc-200 dark:divide-white/10">
+            <div className="divide-y divide-[var(--lx-border)]/60">
               {history.map((item) => {
                 const totals = calculateInvoiceTotals(item);
                 return (
@@ -88,17 +86,17 @@ export function HistoryModal({
                     className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                   >
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-[#f4f3ee]/50 tabular-nums">
-                        <span className="font-mono-code font-medium text-zinc-900 dark:text-[#f4f3ee]">
+                      <div className="flex items-center gap-2 text-xs text-[var(--lx-muted)] tabular-nums">
+                        <span className="font-mono-code font-medium text-[var(--lx-metal)]">
                           {item.invoiceNumber || 'DRAFT'}
                         </span>
                         <span aria-hidden="true">·</span>
                         <span>{item.issueDate}</span>
                       </div>
-                      <p className="text-sm font-medium text-zinc-900 dark:text-[#f4f3ee] truncate mt-1">
+                      <p className="text-sm font-medium text-[var(--lx-text)] truncate mt-1">
                         {item.client.name || 'Unnamed client'}
                       </p>
-                      <p className="text-xs font-mono-code tabular-nums text-zinc-600 dark:text-[#f4f3ee]/62 mt-0.5">
+                      <p className="text-xs font-mono-code tabular-nums text-[var(--lx-muted)] mt-0.5">
                         {formatCurrency(totals.grandTotal, item.currency)} · {item.items.length}{' '}
                         {item.items.length === 1 ? 'item' : 'items'}
                       </p>

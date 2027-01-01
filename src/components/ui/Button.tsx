@@ -18,11 +18,11 @@ export function Button({
 
   const variants = {
     primary:
-      'btn-sheen bg-zinc-950 text-[#f7f5f0] hover:bg-zinc-800 dark:bg-[#f4f3ee] dark:text-[#050505] dark:hover:bg-white',
+      'btn-sheen bg-[var(--lx-metal)] text-[#08090B] hover:brightness-110',
     secondary:
-      'border border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 dark:border-white/15 dark:bg-white/[0.04] dark:text-[#f4f3ee] dark:hover:bg-white/[0.09]',
+      'border border-[var(--lx-border)] bg-[var(--lx-surface)] text-[var(--lx-text)] hover:border-[var(--lx-metal)]',
     ghost:
-      'text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 dark:text-[#f4f3ee]/70 dark:hover:text-[#f4f3ee] dark:hover:bg-white/[0.06]',
+      'text-[var(--lx-muted)] hover:text-[var(--lx-text)] hover:bg-[var(--lx-elevated)]',
     danger:
       'text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40',
   }[variant];

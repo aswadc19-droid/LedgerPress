@@ -17,17 +17,17 @@ export function Input({
   return (
     <label className="block w-full" htmlFor={inputId}>
       {label && (
-        <span className="block text-xs font-medium text-zinc-600 dark:text-[#f4f3ee]/62 mb-1.5">
+        <span className="block text-xs font-medium text-[var(--lx-muted)] mb-1.5">
           {label}
         </span>
       )}
       <input
         id={inputId}
         aria-invalid={Boolean(error)}
-        className={`w-full px-3.5 py-2 rounded-xl text-sm transition-colors border bg-white text-zinc-900 placeholder:text-zinc-400 dark:bg-[#111113] dark:text-[#f4f3ee] dark:placeholder:text-[#f4f3ee]/32 focus:outline-none ${
+        className={`w-full px-3.5 py-2.5 rounded-xl text-sm transition-colors border bg-[var(--lx-elevated)] text-[var(--lx-text)] placeholder:text-[var(--lx-muted)]/60 focus:outline-none ${
           error
-            ? 'border-red-500 dark:border-red-500/80'
-            : 'border-zinc-200 hover:border-zinc-300 focus:border-zinc-900 dark:border-white/12 dark:hover:border-white/25 dark:focus:border-[#e04f2d]'
+            ? 'border-red-500'
+            : 'border-[var(--lx-border)] hover:border-[var(--lx-border-strong)] focus:border-[var(--lx-metal)]'
         } ${className}`}
         {...props}
       />
@@ -57,17 +57,17 @@ export function Textarea({
   return (
     <label className="block w-full" htmlFor={inputId}>
       {label && (
-        <span className="block text-xs font-medium text-zinc-600 dark:text-[#f4f3ee]/62 mb-1.5">
+        <span className="block text-xs font-medium text-[var(--lx-muted)] mb-1.5">
           {label}
         </span>
       )}
       <textarea
         id={inputId}
         aria-invalid={Boolean(error)}
-        className={`w-full px-3.5 py-2.5 rounded-xl text-sm transition-colors border bg-white text-zinc-900 placeholder:text-zinc-400 dark:bg-[#111113] dark:text-[#f4f3ee] dark:placeholder:text-[#f4f3ee]/32 focus:outline-none resize-y ${
+        className={`w-full px-3.5 py-2.5 rounded-xl text-sm transition-colors border bg-[var(--lx-elevated)] text-[var(--lx-text)] placeholder:text-[var(--lx-muted)]/60 focus:outline-none resize-y ${
           error
-            ? 'border-red-500 dark:border-red-500/80'
-            : 'border-zinc-200 hover:border-zinc-300 focus:border-zinc-900 dark:border-white/12 dark:hover:border-white/25 dark:focus:border-[#e04f2d]'
+            ? 'border-red-500'
+            : 'border-[var(--lx-border)] hover:border-[var(--lx-border-strong)] focus:border-[var(--lx-metal)]'
         } ${className}`}
         {...props}
       />

@@ -10,10 +10,14 @@ export function LineItems() {
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="text-sm font-medium text-zinc-900 dark:text-[#f4f3ee]">Line items</p>
-          <p className="text-xs text-zinc-500 dark:text-[#f4f3ee]/50 mt-0.5 tabular-nums">
+          <p className="font-serif-accent text-xl text-[var(--lx-text)]">
+            Line <span className="italic text-[var(--lx-metal)]">items</span>
+          </p>
+          <p className="text-xs text-[var(--lx-muted)] mt-0.5 tabular-nums">
             {invoice.items.length} {invoice.items.length === 1 ? 'item' : 'items'} · Subtotal{' '}
-            {formatCurrency(totals.subtotal, invoice.currency)}
+            <span className="font-mono-code font-medium text-[var(--lx-text)]">
+              {formatCurrency(totals.subtotal, invoice.currency)}
+            </span>
           </p>
         </div>
         <Button
@@ -34,8 +38,8 @@ export function LineItems() {
       )}
 
       {invoice.items.length === 0 ? (
-        <div className="py-10 text-center border border-dashed border-zinc-300 dark:border-white/15 rounded-xl">
-          <p className="text-sm text-zinc-500 dark:text-[#f4f3ee]/55 mb-3">
+        <div className="py-10 text-center border border-dashed border-[var(--lx-border-strong)] rounded-xl">
+          <p className="text-sm text-[var(--lx-muted)] mb-3">
             No line items added yet.
           </p>
           <Button size="sm" variant="primary" onClick={() => dispatch({ type: 'ADD_LINE_ITEM' })}>
@@ -44,7 +48,7 @@ export function LineItems() {
           </Button>
         </div>
       ) : (
-        <div className="divide-y divide-zinc-200 dark:divide-white/10 border-t border-b border-zinc-200 dark:border-white/10">
+        <div className="divide-y divide-[var(--lx-border)]/70 border-t border-b border-[var(--lx-border)]/70">
           {invoice.items.map((item, idx) => {
             const rowError = showValidation ? validation.errors.itemErrors?.[item.id] : undefined;
             const rowSubtotal = totals.lineTotals[item.id]?.base ?? 0;
@@ -67,10 +71,10 @@ export function LineItems() {
                         })
                       }
                       placeholder="Service or deliverable description"
-                      className={`w-full px-3 py-2 rounded-xl text-sm border bg-white text-zinc-900 placeholder:text-zinc-400 dark:bg-[#111113] dark:text-[#f4f3ee] dark:placeholder:text-[#f4f3ee]/32 focus:outline-none ${
+                      className={`w-full px-3.5 py-2.5 rounded-xl text-sm border bg-[var(--lx-elevated)] text-[var(--lx-text)] placeholder:text-[var(--lx-muted)]/60 focus:outline-none transition-colors ${
                         rowError
                           ? 'border-red-500'
-                          : 'border-zinc-200 focus:border-zinc-900 dark:border-white/12 dark:focus:border-[#e04f2d]'
+                          : 'border-[var(--lx-border)] hover:border-[var(--lx-border-strong)] focus:border-[var(--lx-metal)]'
                       }`}
                     />
                   </div>
@@ -78,7 +82,7 @@ export function LineItems() {
                     type="button"
                     onClick={() => dispatch({ type: 'REMOVE_LINE_ITEM', payload: item.id })}
                     aria-label={`Remove line item ${idx + 1}`}
-                    className="w-9 h-9 rounded-xl flex items-center justify-center text-zinc-400 hover:text-red-600 hover:bg-red-50 dark:text-[#f4f3ee]/40 dark:hover:text-red-400 dark:hover:bg-red-950/30 transition-colors cursor-pointer shrink-0"
+                    className="w-10 h-10 rounded-xl flex items-center justify-center text-[var(--lx-muted)] hover:text-red-500 hover:bg-red-500/10 transition-colors cursor-pointer shrink-0"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -86,9 +90,7 @@ export function LineItems() {
 
                 <div className="grid grid-cols-3 sm:grid-cols-4 gap-3 items-end">
                   <label className="block">
-                    <span className="block text-xs text-zinc-500 dark:text-[#f4f3ee]/50 mb-1">
-                      Qty
-                    </span>
+                    <span className="block text-xs text-[var(--lx-muted)] mb-1">Qty</span>
                     <input
                       type="number"
                       min={0}
@@ -103,14 +105,12 @@ export function LineItems() {
                           },
                         })
                       }
-                      className="w-full px-3 py-1.5 rounded-lg text-sm font-mono-code tabular-nums border border-zinc-200 bg-white text-zinc-900 dark:border-white/12 dark:bg-[#111113] dark:text-[#f4f3ee] focus:outline-none focus:border-zinc-900 dark:focus:border-[#e04f2d]"
+                      className="w-full px-3 py-2 rounded-lg text-sm font-mono-code tabular-nums border border-[var(--lx-border)] bg-[var(--lx-elevated)] text-[var(--lx-text)] focus:outline-none focus:border-[var(--lx-metal)]"
                     />
                   </label>
 
                   <label className="block">
-                    <span className="block text-xs text-zinc-500 dark:text-[#f4f3ee]/50 mb-1">
-                      Rate
-                    </span>
+                    <span className="block text-xs text-[var(--lx-muted)] mb-1">Rate</span>
                     <input
                       type="number"
                       min={0}
@@ -125,14 +125,12 @@ export function LineItems() {
                           },
                         })
                       }
-                      className="w-full px-3 py-1.5 rounded-lg text-sm font-mono-code tabular-nums border border-zinc-200 bg-white text-zinc-900 dark:border-white/12 dark:bg-[#111113] dark:text-[#f4f3ee] focus:outline-none focus:border-zinc-900 dark:focus:border-[#e04f2d]"
+                      className="w-full px-3 py-2 rounded-lg text-sm font-mono-code tabular-nums border border-[var(--lx-border)] bg-[var(--lx-elevated)] text-[var(--lx-text)] focus:outline-none focus:border-[var(--lx-metal)]"
                     />
                   </label>
 
                   <label className="block">
-                    <span className="block text-xs text-zinc-500 dark:text-[#f4f3ee]/50 mb-1">
-                      Tax %
-                    </span>
+                    <span className="block text-xs text-[var(--lx-muted)] mb-1">Tax %</span>
                     <input
                       type="number"
                       min={0}
@@ -150,15 +148,13 @@ export function LineItems() {
                           },
                         })
                       }
-                      className="w-full px-3 py-1.5 rounded-lg text-sm font-mono-code tabular-nums border border-zinc-200 bg-white text-zinc-900 dark:border-white/12 dark:bg-[#111113] dark:text-[#f4f3ee] focus:outline-none focus:border-zinc-900 dark:focus:border-[#e04f2d]"
+                      className="w-full px-3 py-2 rounded-lg text-sm font-mono-code tabular-nums border border-[var(--lx-border)] bg-[var(--lx-elevated)] text-[var(--lx-text)] focus:outline-none focus:border-[var(--lx-metal)]"
                     />
                   </label>
 
-                  <div className="col-span-3 sm:col-span-1 flex sm:flex-col items-center sm:items-end justify-between pb-1.5">
-                    <span className="text-xs text-zinc-500 dark:text-[#f4f3ee]/45 sm:hidden">
-                      Line total
-                    </span>
-                    <span className="text-sm font-mono-code font-medium tabular-nums text-zinc-900 dark:text-[#f4f3ee]">
+                  <div className="col-span-3 sm:col-span-1 flex sm:flex-col items-center sm:items-end justify-between pb-2">
+                    <span className="text-xs text-[var(--lx-muted)] sm:hidden">Line total</span>
+                    <span className="text-sm font-mono-code font-medium tabular-nums text-[var(--lx-text)]">
                       {formatCurrency(rowSubtotal, invoice.currency)}
                     </span>
                   </div>

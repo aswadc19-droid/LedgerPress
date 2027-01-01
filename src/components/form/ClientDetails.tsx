@@ -19,6 +19,7 @@ export function ClientDetails() {
           value={invoice.client.taxId}
           onChange={(e) => dispatch({ type: 'UPDATE_CLIENT', payload: { taxId: e.target.value } })}
           placeholder="Optional VAT / EIN"
+          className="font-mono-code"
         />
       </div>
 

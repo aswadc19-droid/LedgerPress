@@ -32,7 +32,7 @@ export function BusinessDetails() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           {invoice.business.logoUrl ? (
-            <div className="relative w-14 h-14 rounded-xl border border-zinc-200 dark:border-white/15 bg-white overflow-hidden flex items-center justify-center p-1.5 shrink-0">
+            <div className="relative w-14 h-14 rounded-xl border border-[var(--lx-border)] bg-white overflow-hidden flex items-center justify-center p-1.5 shrink-0">
               <img
                 src={invoice.business.logoUrl}
                 alt="Business logo preview"
@@ -42,20 +42,22 @@ export function BusinessDetails() {
                 type="button"
                 onClick={() => dispatch({ type: 'UPDATE_BUSINESS', payload: { logoUrl: '' } })}
                 aria-label="Remove uploaded logo"
-                className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-zinc-900 text-white flex items-center justify-center cursor-pointer hover:bg-red-600 transition-colors"
+                className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#08090B] text-white flex items-center justify-center cursor-pointer hover:bg-red-600 transition-colors"
               >
                 <X className="w-3 h-3" />
               </button>
             </div>
           ) : (
-            <div className="w-14 h-14 rounded-xl border border-dashed border-zinc-300 dark:border-white/20 flex items-center justify-center text-xs text-zinc-400 dark:text-[#f4f3ee]/40 shrink-0">
+            <div className="w-14 h-14 rounded-xl border border-dashed border-[var(--lx-border-strong)] bg-[var(--lx-elevated)]/50 flex items-center justify-center text-xs text-[var(--lx-muted)] shrink-0">
               Logo
             </div>
           )}
 
           <div>
-            <p className="text-sm font-medium text-zinc-900 dark:text-[#f4f3ee]">Business identity</p>
-            <p className="text-xs text-zinc-500 dark:text-[#f4f3ee]/50 mt-0.5">
+            <p className="font-serif-accent text-xl text-[var(--lx-text)]">
+              Business <span className="italic text-[var(--lx-metal)]">identity</span>
+            </p>
+            <p className="text-xs text-[var(--lx-muted)] mt-0.5">
               PNG or JPG under 1.5 MB · Stored locally
             </p>
           </div>
@@ -73,7 +75,7 @@ export function BusinessDetails() {
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-zinc-300 dark:border-white/15 text-xs font-medium text-zinc-800 dark:text-[#f4f3ee]/85 hover:bg-zinc-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[var(--lx-border)] bg-[var(--lx-elevated)] text-xs font-medium text-[var(--lx-text)] hover:border-[var(--lx-metal)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <Upload className="w-3.5 h-3.5" />
             {invoice.business.logoUrl ? 'Replace logo' : 'Upload logo'}
@@ -94,6 +96,7 @@ export function BusinessDetails() {
           value={invoice.business.taxId}
           onChange={(e) => dispatch({ type: 'UPDATE_BUSINESS', payload: { taxId: e.target.value } })}
           placeholder="EIN 84-2910447"
+          className="font-mono-code"
         />
         <Input
           label="Email"
@@ -109,6 +112,7 @@ export function BusinessDetails() {
           value={invoice.business.phone}
           onChange={(e) => dispatch({ type: 'UPDATE_BUSINESS', payload: { phone: e.target.value } })}
           placeholder="+1 (415) 555-0194"
+          className="font-mono-code"
         />
       </div>
 

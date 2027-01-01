@@ -33,20 +33,50 @@ export function InvoiceTemplate({
     : 'bg-zinc-900';
 
   const sheetBg = isMonograph ? 'bg-[#faf7f2]' : 'bg-white';
+  const sheetBgHex = isMonograph ? '#faf7f2' : '#ffffff';
+  const accentHex = isEditorial
+    ? '#e04f2d'
+    : isMonograph
+    ? '#9a6b32'
+    : isLedger
+    ? '#0f172a'
+    : '#18181b';
 
   return (
     <article
       id={compact ? undefined : 'invoice-print-sheet'}
+      data-template={style}
+      style={{
+        backgroundColor: sheetBgHex,
+        WebkitPrintColorAdjust: 'exact',
+        printColorAdjust: 'exact',
+      }}
       className={`${sheetBg} text-zinc-900 w-full rounded-xl overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.28)] border border-zinc-200/80 print:shadow-none print:border-0 print:rounded-none`}
     >
       {/* Top accent bar for Editorial / Ledger / Monograph */}
       {!isStudio && style !== 'minimal' && (
-        <div className={`h-1.5 w-full ${accentBar}`} aria-hidden="true" />
+        <div
+          className={`h-1.5 w-full ${accentBar}`}
+          style={{
+            backgroundColor: accentHex,
+            WebkitPrintColorAdjust: 'exact',
+            printColorAdjust: 'exact',
+          }}
+          aria-hidden="true"
+        />
       )}
 
       {/* Bold dark header band for Studio style */}
       {isStudio && (
-        <div className="bg-zinc-950 text-[#f4f3ee] px-7 sm:px-10 py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div
+          className="bg-zinc-950 text-[#f4f3ee] px-7 sm:px-10 py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          style={{
+            backgroundColor: '#09090b',
+            color: '#f4f3ee',
+            WebkitPrintColorAdjust: 'exact',
+            printColorAdjust: 'exact',
+          }}
+        >
           <div className="space-y-1">
             {invoice.business.logoUrl && (
               <img
@@ -86,11 +116,7 @@ export function InvoiceTemplate({
                   className="h-11 w-auto object-contain mb-3"
                 />
               )}
-              <h2
-                className={`text-xl sm:text-2xl tracking-[-0.025em] text-zinc-950 ${
-                  isMonograph ? 'font-serif-accent font-normal' : isEditorial ? 'font-semibold' : 'font-bold'
-                }`}
-              >
+              <h2 className="text-xl sm:text-2xl font-bold tracking-[-0.025em] text-zinc-950 font-display">
                 {invoice.business.name || 'Your Business Name'}
               </h2>
               <div className="text-xs text-zinc-600 leading-relaxed whitespace-pre-line">
@@ -98,26 +124,29 @@ export function InvoiceTemplate({
               </div>
               <div className="text-xs text-zinc-500 space-y-0.5">
                 {invoice.business.email && <p>{invoice.business.email}</p>}
-                {invoice.business.phone && <p>{invoice.business.phone}</p>}
-                {invoice.business.taxId && <p>Tax ID: {invoice.business.taxId}</p>}
+                {invoice.business.phone && (
+                  <p className="font-mono-code tabular-nums">{invoice.business.phone}</p>
+                )}
+                {invoice.business.taxId && (
+                  <p>
+                    Tax ID:{' '}
+                    <span className="font-mono-code tabular-nums">{invoice.business.taxId}</span>
+                  </p>
+                )}
               </div>
             </div>
 
             <div className="sm:text-right shrink-0">
               <p
-                className={`text-2xl sm:text-3xl tracking-[-0.03em] ${accentText} ${
-                  isEditorial || isMonograph
-                    ? 'font-serif-accent italic font-normal'
-                    : 'font-semibold'
-                }`}
+                className={`text-3xl sm:text-4xl font-serif-accent italic font-normal tracking-[-0.015em] leading-none ${accentText}`}
               >
                 Invoice
               </p>
-              <p className="font-mono-code text-sm text-zinc-800 mt-1 tabular-nums">
+              <p className="font-mono-code text-xs text-zinc-800 mt-2 tabular-nums">
                 {invoice.invoiceNumber || 'DRAFT'}
               </p>
               {invoice.poNumber && (
-                <p className="text-xs text-zinc-500 mt-0.5 tabular-nums">
+                <p className="font-mono-code text-[11px] text-zinc-500 mt-0.5 tabular-nums">
                   PO {invoice.poNumber}
                 </p>
               )}
@@ -130,8 +159,15 @@ export function InvoiceTemplate({
           <div className="flex flex-wrap justify-between gap-4 text-xs text-zinc-500 pb-4 border-b border-zinc-200">
             <span className="whitespace-pre-line">{invoice.business.address}</span>
             <div className="sm:text-right space-y-0.5">
-              {invoice.business.phone && <p>{invoice.business.phone}</p>}
-              {invoice.business.taxId && <p>Tax ID: {invoice.business.taxId}</p>}
+              {invoice.business.phone && (
+                <p className="font-mono-code tabular-nums">{invoice.business.phone}</p>
+              )}
+              {invoice.business.taxId && (
+                <p>
+                  Tax ID:{' '}
+                  <span className="font-mono-code tabular-nums">{invoice.business.taxId}</span>
+                </p>
+              )}
             </div>
           </div>
         )}
@@ -152,7 +188,9 @@ export function InvoiceTemplate({
               <p className="text-xs text-zinc-500">{invoice.client.email}</p>
             )}
             {invoice.client.taxId && (
-              <p className="text-xs text-zinc-500">Tax ID: {invoice.client.taxId}</p>
+              <p className="text-xs text-zinc-500">
+                Tax ID: <span className="font-mono-code tabular-nums">{invoice.client.taxId}</span>
+              </p>
             )}
           </div>
 
@@ -302,9 +340,17 @@ export function InvoiceTemplate({
         {/* Quiet Footer */}
         <div className="pt-4 border-t border-zinc-200/70 flex flex-wrap items-center justify-between gap-2 text-[10px] text-zinc-400">
           <span>
-            {invoice.business.name || 'Invoice'} · {invoice.invoiceNumber || 'DRAFT'}
+            {invoice.business.name || 'Invoice'} ·{' '}
+            <span className="font-mono-code tabular-nums">
+              {invoice.invoiceNumber || 'DRAFT'}
+            </span>
           </span>
-          <span>Due {invoice.dueDate || 'upon receipt'}</span>
+          <span>
+            Due{' '}
+            <span className="font-mono-code tabular-nums">
+              {invoice.dueDate || 'upon receipt'}
+            </span>
+          </span>
         </div>
       </div>
     </article>

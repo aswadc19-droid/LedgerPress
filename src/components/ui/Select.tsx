@@ -22,20 +22,20 @@ export function Select({
   return (
     <label className="block w-full" htmlFor={selectId}>
       {label && (
-        <span className="block text-xs font-medium text-zinc-600 dark:text-[#f4f3ee]/62 mb-1.5">
+        <span className="block text-xs font-medium text-[var(--lx-muted)] mb-1.5">
           {label}
         </span>
       )}
       <select
         id={selectId}
-        className={`w-full px-3.5 py-2 rounded-xl text-sm transition-colors border border-zinc-200 bg-white text-zinc-900 hover:border-zinc-300 focus:border-zinc-900 dark:border-white/12 dark:bg-[#111113] dark:text-[#f4f3ee] dark:hover:border-white/25 dark:focus:border-[#e04f2d] focus:outline-none cursor-pointer ${className}`}
+        className={`w-full px-3.5 py-2.5 rounded-xl text-sm transition-colors border border-[var(--lx-border)] bg-[var(--lx-elevated)] text-[var(--lx-text)] hover:border-[var(--lx-border-strong)] focus:border-[var(--lx-metal)] focus:outline-none cursor-pointer ${className}`}
         {...props}
       >
         {options.map((opt) => (
           <option
             key={opt.value}
             value={opt.value}
-            className="bg-white text-zinc-900 dark:bg-[#111113] dark:text-[#f4f3ee]"
+            className="bg-[var(--lx-elevated)] text-[var(--lx-text)]"
           >
             {opt.label}
           </option>
