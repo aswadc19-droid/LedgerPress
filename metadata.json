@@ -1,0 +1,6 @@
+{
+  "name": "MotionSites",
+  "description": "An interactive motion design studio and blueprint archive powered by the Motionsites-AI/claude-skill suite, featuring live technique labs, 41 curated blueprints, craft rules, and a prompt builder.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
