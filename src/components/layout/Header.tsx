@@ -25,7 +25,7 @@ export function Header({
           href="#top"
           className="text-lg font-semibold tracking-[-0.03em] text-zinc-950 dark:text-[#f4f3ee] whitespace-nowrap shrink-0"
         >
-          LedgerPress
+          Ledgerlyx
         </a>
 
         {/* Zone 2: 4 clean single-line text links */}
